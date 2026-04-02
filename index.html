@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Majlis Haikal & Mizah</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+body {
+  margin:0;
+  font-family: 'Arial', sans-serif;
+  background:#f0f8ff; /* pastel blue */
+  color:#333;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+header {
+  padding:50px 20px;
+  background: linear-gradient(135deg, #ffc0cb, #add8e6); /* pink & pastel blue */
+  position:relative;
+  overflow:hidden;
+}
+
+header h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size:50px;
+  margin:0;
+  color:#b83b5e;
+}
+
+header p {
+  font-size:20px;
+  margin-top:10px;
+  color:#4a90e2;
+}
+
+/* Bunga animasi */
+.flower {
+  position:absolute;
+  width:40px;
+  height:40px;
+  background:url('https://i.ibb.co/2N0yKh3/flower.png') no-repeat center/contain;
+  animation: float 10s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-1000px) rotate(360deg); }
+}
+
+section {
+  padding:40px 20px;
+}
+
+#countdown {
+  font-size:24px;
+  margin-top:20px;
+  color:#b83b5e;
+  font-weight:bold;
+}
+
+#rsvp input, #rsvp select, #rsvp button {
+  padding:10px;
+  margin:5px;
+  width:200px;
+  max-width:90%;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+#rsvp button {
+  background-color:#ff69b4;
+  color:white;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+#rsvp button:hover {
+  background-color:#b83b5e;
+}
+
+#contact, #payment {
+  padding: 30px 20px;
+  background-color: #ffe6f0; /* lembut pink */
+  margin: 20px 0;
+  border-radius: 15px;
+}
+
+#contact h2, #payment h2 {
+  color: #b83b5e;
+}
+
+#contact p, #payment p {
+  font-size: 16px;
+  color: #333;
+}
+
+#location iframe {
+  width:90%;
+  height:300px;
+  border:none;
+  border-radius:10px;
+}
+
+#gallery img {
+  margin:10px;
+  border-radius:10px;
+  width:300px;
+  max-width:90%;
+}
+
+.audio-container {
+  margin: 20px 0;
+}
+
+footer {
+  background: linear-gradient(135deg, #ffc0cb, #add8e6);
+  padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Haikal & Mizah</h1>
+<p>15 Jan 2027 (Nikah) & 16 Jan 2027 (Sanding) | 11:00AM - 4:00PM</p>
+<div id="countdown"></div>
+
+<!-- Animasi bunga floating -->
+<div class="flower" style="left:10%; animation-delay: 0s;"></div>
+<div class="flower" style="left:30%; animation-delay: 2s;"></div>
+<div class="flower" style="left:50%; animation-delay: 4s;"></div>
+<div class="flower" style="left:70%; animation-delay: 1s;"></div>
+<div class="flower" style="left:90%; animation-delay: 3s;"></div>
+</header>
+
+<!-- Audio Background dengan Play / Pause -->
+<div class="audio-container">
+  <audio id="bg-audio" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" loop></audio><br>
+  <button onclick="toggleAudio()" style="padding:10px 20px; border:none; border-radius:5px; background:#ff69b4; color:white; font-weight:bold; cursor:pointer;">Play / Pause Music</button>
+</div>
+
+<!-- RSVP Form -->
+<section id="rsvp">
+<h2>RSVP</h2>
+<form>
+  <input type="text" name="name" placeholder="Nama Penuh" required><br>
+  
+  <select name="attendance" required>
+    <option value="">Sila Pilih Kehadiran</option>
+    <option value="Hadir">Hadir</option>
+    <option value="Tidak Hadir">Tidak Hadir</option>
+  </select><br>
+  
+  <select id="guest-count" name="guest-count" required>
+    <option value="">Bilangan Tetamu</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="more">More</option>
+  </select><br>
+  
+  <input type="number" id="more-guests" name="more-guests" placeholder="Sila nyatakan bilangan" min="4" style="display:none;"><br>
+  
+  <button type="submit">Hantar</button>
+</form>
+</section>
+
+<!-- WhatsApp Contact -->
+<section id="contact">
+  <h2>Hubungi Kami</h2>
+  <p>Kalau ada pertanyaan tentang majlis, boleh WhatsApp terus:</p>
+  <a href="https://wa.me/60123122160" target="_blank" style="text-decoration:none; color:white; background-color:#25D366; padding:10px 20px; border-radius:5px; display:inline-block; font-weight:bold;">Chat WhatsApp</a>
+</section>
+
+<!-- Payment Info -->
+<section id="payment">
+  <h2>Duit Salam / Sumbangan</h2>
+  <p>Boleh transfer terus ke akaun Touch 'n Go berikut:</p>
+  <p><strong>Nama: Haikal & Mizah</strong></p>
+  <p><strong>No Akaun TNG eWallet: 151674039240</strong></p>
+  <p>Terima kasih atas doa dan sumbangan anda ❤️</p>
+</section>
+
+<!-- Location -->
+<section id="location">
+<h2>Lokasi Majlis</h2>
+<iframe src="https://maps.app.goo.gl/FFFruS7Gdy1LTSdL9?g_st=awb"></iframe>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+<h2>Galeri Kami</h2>
+<img src="https://via.placeholder.com/300x200.png?text=Gambar+1" alt="Gambar 1">
+<img src="https://via.placeholder.com/300x200.png?text=Gambar+2" alt="Gambar 2">
+<img src="https://via.placeholder.com/300x200.png?text=Gambar+3" alt="Gambar 3">
+</section>
+
+<footer>
+<p>Terima kasih kerana sudi menghadirkan diri di hari bahagia kami! ❤️</p>
+</footer>
+
+<script>
+// Countdown Timer
+const countdown = () => {
+  const countDate = new Date("Jan 15, 2027 11:00:00").getTime();
+  const now = new Date().getTime();
+  const gap = countDate - now;
+
+  const second = 1000;
+  const minute = second * 60;
+  const hour = minute * 60;
+  const day = hour * 24;
+
+  const d = Math.floor(gap / day);
+  const h = Math.floor((gap % day) / hour);
+  const m = Math.floor((gap % hour) / minute);
+  const s = Math.floor((gap % minute) / second);
+
+  document.getElementById('countdown').innerHTML = `Baki ${d} Hari ${h} Jam ${m} Minit ${s} Saat`;
+};
+setInterval(countdown, 1000);
+
+// Audio Play / Pause
+function toggleAudio() {
+  const audio = document.getElementById('bg-audio');
+  if(audio.paused){
+    audio.play();
+  } else {
+    audio.pause();
+  }
+}
+
+// RSVP "More" Guests Logic
+const guestSelect = document.getElementById('guest-count');
+const moreGuests = document.getElementById('more-guests');
+
+guestSelect.addEventListener('change', function() {
+  if(this.value === 'more'){
+    moreGuests.style.display = 'inline-block';
+    moreGuests.required = true;
+  } else {
+    moreGuests.style.display = 'none';
+    moreGuests.required = false;
+  }
+});
+</script>
+
+</body>
+</html>
